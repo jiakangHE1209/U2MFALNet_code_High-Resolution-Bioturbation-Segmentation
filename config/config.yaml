@@ -1,0 +1,33 @@
+root_dir: "autodl-tmp/hjk/datasets/datasets/datasets"
+  train_images: "train_images"
+  train_labels: "train_labels"
+  val_images: "valid_images"
+  val_labels: "valid_labels"
+  img_size: 224
+  batch_size: 8
+  num_workers: 4
+
+model:
+  name: "U2NET_FPN"
+  in_channels: 3
+  num_classes: 2
+  pretrained: false
+
+training:
+  epochs: 200
+  learning_rate: 0.001
+  optimizer: "adam"
+  scheduler: "reduce_on_plateau"
+  patience: 5
+  factor: 0.5
+  save_dir: "autodl-tmp/hjk/256fpn_u2net_lka_ASPP_loss1022"
+
+loss:
+  name: "SurfaceAwareLoss"
+  alpha: 0.7
+  beta: 0.3
+
+logging:
+  use_tensorboard: true
+  use_wandb: false
+  log_interval: 10
